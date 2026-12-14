@@ -51,11 +51,11 @@ export default function AdminTopbar({ sidebarOpen, setSidebarOpen }) {
         {/* Quick link to public website */}
         <Link
           to="/"
-          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50/50 rounded-lg transition-colors"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50/50 rounded-lg transition-colors"
           title="Visit Main Website"
         >
-          <span>Main Site</span>
-          <ExternalLink className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Main Site</span>
+          <ExternalLink className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
         </Link>
 
         {/* Notification Bell */}
