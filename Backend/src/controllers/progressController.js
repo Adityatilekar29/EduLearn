@@ -95,11 +95,23 @@ async function markLessonComplete(req, res) {
             course: course,
             completed: true
         });
-
         if (totalLessons > 0 && doneLessons >= totalLessons) {
             enrollment.status = "completed";
             enrollment.completedAt = new Date();
             await enrollment.save();
+
+            const existingCert = await CertificateModel.findOne({
+                student: req.user.id,
+                course: course
+            });
+
+            if (!existingCert) {
+                await CertificateModel.create({
+                    student: req.user.id,
+                    course: course,
+                    certificateId: "CERT-" + Date.now()
+                });
+            }
         }
         // ===================================================================
 
