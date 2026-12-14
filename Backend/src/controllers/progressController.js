@@ -149,8 +149,6 @@ async function getCourseProgress(req, res) {
             student: req.user.id,
             course: courseId
         })
-
-            .populate('lesson', 'title order')
             .sort({ 'lesson.order': 1 });
 
         res.status(200).json({
@@ -175,7 +173,6 @@ async function getMyProgress(req, res) {
             student: req.user.id
         })
             .populate("course", "title thumbnail")
-            .populate("lesson", "title order")
             .sort({ updatedAt: -1 });
 
         // Course nusar progress group kara

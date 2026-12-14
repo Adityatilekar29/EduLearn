@@ -15,7 +15,7 @@ export default function Certificates() {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await http.get("/certificates/get/my-certificates", {
+      const res = await http.get("/get/my-certificates", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
