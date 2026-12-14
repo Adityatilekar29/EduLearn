@@ -22,8 +22,6 @@ async function createCategory(req, res) {
             });
         }
 
-
-
         const Category = await CategoryModel.create({
             name,
             description,

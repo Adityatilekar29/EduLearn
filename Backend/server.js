@@ -29,7 +29,10 @@ require("node:dns/promises").setServers(["1.1.1.1", "8.8.8.8"]);
 ConnectDB();
 
 // १. आधी middlewares (cors आणि json)
-app.use(cors());
+app.use(cors({
+  origin: "*",
+  credentials: true,
+}));
 app.use(express.json());
 app.use("/images", express.static(path.join(__dirname, "media")));
 

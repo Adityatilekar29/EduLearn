@@ -193,7 +193,7 @@ async function getAdminDashboard(req, res) {
         const [
             totalStudents,
             totalInstructors,
-            totalCourses,   
+            totalCourses,
             totalEnrollments,
             pendingCourses,
             recentUsers
