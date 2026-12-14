@@ -79,11 +79,11 @@ export default function InstructorTopbar({ sidebarOpen, setSidebarOpen }) {
         {/* Quick link to public website */}
         <Link
           to="/"
-          className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50/50 rounded-lg transition-colors"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-blue-50/50 rounded-lg transition-colors"
           title="Visit Main Website"
         >
-          <span>Main Site</span>
-          <ExternalLink className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Main Site</span>
+          <ExternalLink className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
         </Link>
 
         {/* Notification Bell */}
@@ -100,7 +100,7 @@ export default function InstructorTopbar({ sidebarOpen, setSidebarOpen }) {
         <div className="h-6 w-[1px] bg-slate-200 hidden sm:block"></div>
 
         {/* Instructor Profile Pill */}
-        
+
         <Link
           to="/instructor/profile"
           className="flex items-center gap-2.5 p-1 sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-slate-50 transition-colors"
