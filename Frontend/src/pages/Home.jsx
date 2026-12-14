@@ -28,7 +28,7 @@ const Home = () => {
       const res = await http.get('/courses/public');
       setCourses(res.data.courses || []);
     } catch (error) {
-      toast.error('Courses load झाले नाहीत');
+      toast.error('Courses load Not yet');
     } finally {
       setLoading(false);
     }

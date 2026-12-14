@@ -114,7 +114,7 @@ export default function StudentLearn() {
       });
 
       setCompletedIds([...completedIds, currentLesson._id]);
-      toast.success('Lesson पूर्ण झाला');
+      toast.success('Lesson Completed');
 
       // पुढचा lesson आपोआप उघडणे
       if (nextLesson) setCurrentLesson(nextLesson);
