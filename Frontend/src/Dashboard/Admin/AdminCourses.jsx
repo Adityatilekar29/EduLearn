@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import AuthUser from '../../Auth/AuthUser';
+import { IMG_URL } from '../../Helper/url_helper';
 
 export default function AdminCourses() {
   const { http } = AuthUser();
@@ -52,6 +53,7 @@ export default function AdminCourses() {
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="bg-slate-50 text-xs text-slate-500 uppercase">
+              <th className="px-5 py-3">Thumbnail</th>
               <th className="px-5 py-3">Course</th>
               <th className="px-5 py-3">Instructor</th>
               <th className="px-5 py-3">Category</th>
@@ -63,7 +65,7 @@ export default function AdminCourses() {
           <tbody className="divide-y divide-slate-100">
             {courses.length === 0 && (
               <tr>
-                <td colSpan="6" className="px-5 py-6 text-center text-slate-500">
+                <td colSpan="7" className="px-5 py-6 text-center text-slate-500">
                   No courses found
                 </td>
               </tr>
@@ -71,6 +73,21 @@ export default function AdminCourses() {
 
             {courses.map((course) => (
               <tr key={course._id}>
+                <td className="px-5 py-3">
+                  {course.thumbnail ? (
+                    <img
+                      src={
+                        course.thumbnail.startsWith("http")
+                          ? course.thumbnail
+                          : `${IMG_URL}/${course.thumbnail}`
+                      }
+                      alt={course.title}
+                      className="w-16 h-10 object-cover rounded-lg border border-slate-200"
+                    />
+                  ) : (
+                    <span className="text-xs text-slate-400">No image</span>
+                  )}
+                </td>
                 <td className="px-5 py-3 font-bold">{course.title}</td>
                 <td className="px-5 py-3">{course.instructor?.name || '-'}</td>
                 <td className="px-5 py-3">{course.category?.name || '-'}</td>

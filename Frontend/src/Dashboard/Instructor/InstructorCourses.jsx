@@ -120,22 +120,29 @@ export default function InstructorCourses() {
                 <th className="px-5 py-3.5">Price</th>
                 <th className="px-5 py-3.5">Level</th>
                 <th className="px-5 py-3.5">Status</th>
-                {/* <th className="px-5 py-3.5">Rating</th> */}
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {/* Course 1 */}
-              {courses.map((item, index) => (
-                <tr className="hover:bg-slate-50/80 text-center transition-colors">
+              {courses.map((item) => (
+                <tr
+                  key={item._id}
+                  className="hover:bg-slate-50/80 text-center transition-colors"
+                >
                   <td className="px-5 py-4 font-bold text-slate-900">
                     {item.title}
                   </td>
-                  <td className="px-5 py-4 text-xs font-semibold text-slate-600">{item.category?.name}</td>
+                  <td className="px-5 py-4 text-xs font-semibold text-slate-600">
+                    {item.category?.name}
+                  </td>
                   <td className="px-5 py-4">
                     {item.thumbnail ? (
                       <img
-                        src={IMG_URL + "/" + item.thumbnail}
+                        src={
+                          item.thumbnail.startsWith("http")
+                            ? item.thumbnail
+                            : `${IMG_URL}/${item.thumbnail}`
+                        }
                         alt={item.title}
                         className="w-48 h-28 object-contain rounded-2xl mx-auto"
                       />
@@ -145,18 +152,17 @@ export default function InstructorCourses() {
                       </div>
                     )}
                   </td>
-                  <td className="px-5 py-4 text-xs font-bold text-slate-900">₹{item.price}</td>
-                  <td className="px-5 py-4 text-xs font-semibold text-slate-700">{item.level || '-'}</td>
+                  <td className="px-5 py-4 text-xs font-bold text-slate-900">
+                    ₹{item.price}
+                  </td>
+                  <td className="px-5 py-4 text-xs font-semibold text-slate-700">
+                    {item.level || "-"}
+                  </td>
                   <td className="px-5 py-4">
                     <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
                       {item.status}
                     </span>
                   </td>
-                  {/* <td className="px-5 py-4">
-                    <span className=" gap-1 text-xs font-bold text-amber-500">
-                      {item.rating || '-'}
-                    </span>
-                  </td> */}
                   <td className="px-5 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <Link
@@ -174,7 +180,8 @@ export default function InstructorCourses() {
                       </button>
                     </div>
                   </td>
-                </tr>))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

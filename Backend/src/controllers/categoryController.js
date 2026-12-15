@@ -61,35 +61,33 @@ async function getAllCategories(req, res) {
 };
 
 async function updateCategory(req, res) {
-
     try {
         const { name, description, status, _id } = req.body;
 
-        const category = await CategoryModel.findById(_id);
+        const category = await CategoryModel.findById(_id || req.params.id);
+        if (!category) {
+            return res.status(404).json({ message: "Category not found" });
+        }
 
-        save.name = name || save.name
-        save.description = description || save.description
-        save.status = status || save.status
+        category.name = name || category.name;
+        category.description = description || category.description;
+        category.status = status || category.status;
 
         if (req.file) {
-            save.image = req.file.filename
+            category.image = req.file.path; // Cloudinary URL
         }
 
         await category.save();
 
         res.status(200).json({
             message: "Category updated successfully",
-            category
+            category,
         });
     } catch (error) {
         console.log(error);
-
-        res.status(500).json({
-            message: "Server error"
-        });
+        res.status(500).json({ message: "Server error" });
     }
-
-};
+}
 
 async function deleteCategory(req, res) {
 

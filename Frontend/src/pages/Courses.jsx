@@ -123,7 +123,11 @@ const Courses = () => {
               <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
                 {course.thumbnail ? (
                   <img
-                    src={IMG_URL + '/' + course.thumbnail}
+                    src={
+                      course.thumbnail.startsWith("http")
+                        ? course.thumbnail
+                        : `${IMG_URL}/${course.thumbnail}`
+                    }
                     alt={course.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />

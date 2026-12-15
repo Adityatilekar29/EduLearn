@@ -7,16 +7,14 @@ const LessionModel = require("../models/Lession");
 const ProgressModel = require("../models/Progress");
 
 async function createCourse(req, res) {
-
     try {
-
         const {
             title,
             description,
             category,
             price,
             level,
-        } = req.body
+        } = req.body;
 
         if (!title || !description || !category) {
             return res.status(400).json({
@@ -30,7 +28,7 @@ async function createCourse(req, res) {
             return res.status(404).json({
                 message: "Category not found"
             });
-        };
+        }
 
         if (!req.file) {
             return res.status(400).json({
@@ -43,7 +41,7 @@ async function createCourse(req, res) {
             description,
             instructor: req.user.id,
             category,
-            thumbnail: req.file.filename,
+            thumbnail: req.file.path, // Cloudinary चा पूर्ण https://res.cloudinary.com/... URL
             price,
             level,
         });
@@ -53,34 +51,27 @@ async function createCourse(req, res) {
             course
         });
 
-
     } catch (error) {
         console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
     }
-
-};
+}
 
 async function getMyAllCourses(req, res) {
-
     try {
-
         const courses = await CourseModel.find({
             instructor: req.user.id
-        }).populate("category", "name")
+        }).populate("category", "name");
 
         res.status(200).json({
             message: "My courses fetched successfully",
             courses
         });
 
-
     } catch (error) {
         console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
@@ -88,7 +79,6 @@ async function getMyAllCourses(req, res) {
 }
 
 async function updateCourse(req, res) {
-
     try {
         const {
             title,
@@ -104,13 +94,13 @@ async function updateCourse(req, res) {
             return res.status(404).json({
                 message: "Course not found"
             });
-        };
+        }
 
         if (course.instructor.toString() !== req.user.id) {
             return res.status(403).json({
                 message: "You can update only your own course"
             });
-        };
+        }
 
         if (category) {
             const existingCategory = await CategoryModel.findById(category);
@@ -122,7 +112,7 @@ async function updateCourse(req, res) {
             }
 
             course.category = category;
-        };
+        }
 
         course.title = title || course.title;
         course.description = description || course.description;
@@ -130,7 +120,7 @@ async function updateCourse(req, res) {
         course.level = level || course.level;
 
         if (req.file) {
-            course.thumbnail = req.file.filename
+            course.thumbnail = req.file.path; // नवीन अपलोड केलेली Cloudinary इमेज लिंक
         }
 
         await course.save();
@@ -142,7 +132,6 @@ async function updateCourse(req, res) {
 
     } catch (error) {
         console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
@@ -173,7 +162,6 @@ async function deleteCourse(req, res) {
 
     } catch (error) {
         console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
@@ -200,10 +188,8 @@ const getCourseById = async (req, res) => {
     }
 };
 
-
 // ---------- PUBLIC (login न करता) ----------
 
-// प्रत्येक course चे students आणि सरासरी rating काढणे
 async function getCourseStats(courseIds) {
     const [enrollCounts, ratings] = await Promise.all([
         EnrollmentModel.aggregate([
@@ -234,7 +220,6 @@ async function getCourseStats(courseIds) {
     return stats;
 }
 
-// सगळे approved courses (search, category, level filter सह)
 async function getPublicCourses(req, res) {
     try {
         const { search, category, level } = req.query;
@@ -268,14 +253,12 @@ async function getPublicCourses(req, res) {
 
     } catch (error) {
         console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
     }
 }
 
-// एका approved course चा पूर्ण तपशील (sections + lessons सह)
 async function getPublicCourseById(req, res) {
     try {
         const course = await CourseModel.findOne({
@@ -302,7 +285,6 @@ async function getPublicCourseById(req, res) {
             .sort({ order: 1 })
             .lean();
 
-        // video चा link फक्त preview lessons साठी द्यायचा
         const safeLessons = lessons.map((lesson) => ({
             _id: lesson._id,
             section: lesson.section,
@@ -332,20 +314,17 @@ async function getPublicCourseById(req, res) {
 
     } catch (error) {
         console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
     }
 }
 
-
 // ---------- STUDENT: enroll केलेल्या course चे सगळे lessons (video सह) ----------
 async function getCourseForLearning(req, res) {
     try {
         const courseId = req.params.id;
 
-        // student enroll आहे का?
         const enrollment = await EnrollmentModel.findOne({
             student: req.user.id,
             course: courseId,
@@ -404,7 +383,6 @@ async function getCourseForLearning(req, res) {
 
     } catch (error) {
         console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
@@ -420,4 +398,4 @@ module.exports = {
     getPublicCourses,
     getPublicCourseById,
     getCourseForLearning
-}
+};

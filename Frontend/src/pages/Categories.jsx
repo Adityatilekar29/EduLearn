@@ -59,15 +59,19 @@ const Categories = () => {
                   <div className="w-14 h-14 rounded-2xl overflow-hidden flex items-center justify-center bg-blue-50 text-2xl group-hover:scale-110 transition-transform">
                     {item.image ? (
                       <img
-                        src={IMG_URL + '/' + item.image}
+                        src={
+                          item.image.startsWith("http")
+                            ? item.image
+                            : `${IMG_URL}/${item.image}`
+                        }
                         alt={item.name}
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                          e.target.style.display = 'none';
+                          e.target.style.display = "none";
                         }}
                       />
                     ) : (
-                      '📚'
+                      "📚"
                     )}
                   </div>
                   <span className="text-xs font-bold text-slate-500 bg-slate-50 px-3 py-1 rounded-full border border-slate-100">
