@@ -443,7 +443,7 @@ const CourseDetails = () => {
               <h3 className="text-xl font-extrabold text-slate-900">Student Reviews</h3>
 
               {reviews.length === 0 && (
-                <p className="text-sm text-slate-500">अजून reviews नाहीत.</p>
+                <p className="text-sm text-slate-500">not review yet</p>
               )}
 
               <div className="divide-y divide-slate-100">

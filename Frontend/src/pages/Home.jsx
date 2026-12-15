@@ -193,9 +193,9 @@ const Home = () => {
           </Link>
         </div>
 
-        {/* Search & Category Filters */}
+        {/* Search & Category Filters (Scrollbar लपवलेला) */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             <button
               onClick={() => setSelectedCategory('all')}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${selectedCategory === 'all'
@@ -219,7 +219,7 @@ const Home = () => {
             ))}
           </div>
 
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full md:w-72 shrink-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -246,7 +246,11 @@ const Home = () => {
                 <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
                   {course.thumbnail ? (
                     <img
-                      src={IMG_URL + '/' + course.thumbnail}
+                      src={
+                        course.thumbnail.startsWith('http')
+                          ? course.thumbnail
+                          : `${IMG_URL}/${course.thumbnail}`
+                      }
                       alt={course.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />

@@ -25,6 +25,7 @@ router.put(
     "/category/update",
     authMiddleware,
     roleMiddleware("admin"),
+    upload.single("image"),
     categoryController.updateCategory
 );
 
